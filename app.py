@@ -1,3 +1,4 @@
+import base64
 import gc
 import inspect
 import io
@@ -7,6 +8,7 @@ import tempfile
 import uuid
 import zipfile
 from datetime import datetime, timezone
+from PIL import Image
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -34,6 +36,34 @@ from medix_engine import (
     run_single_method,
     to_display_uint8,
 )
+
+def get_logo_html(filename="medix_logo.jpg"):
+    # Safely locate the image in the same directory as this script
+    try:
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        filepath = os.path.join(script_dir, filename)
+    except NameError:
+        filepath = filename
+
+    if not os.path.exists(filepath):
+        return ""
+        
+    try:
+        # Use PIL to read and force a clean JPEG re-encoding.
+        # This completely bypasses errors if the image is actually a WebP/PNG masking as a .jpg
+        img = Image.open(filepath)
+        if img.mode != "RGB":
+            img = img.convert("RGB")
+            
+        buffered = io.BytesIO()
+        img.save(buffered, format="JPEG", quality=95)
+        b64 = base64.b64encode(buffered.getvalue()).decode("utf-8")
+        return f'<img src="data:image/jpeg;base64,{b64}" class="medix-logo" alt="Medix Logo">'
+    except Exception as e:
+        print(f"Logo loading failed: {e}")
+        return ""
+
+LOGO_HTML = get_logo_html()
 
 PHYSICS = MRIPhysics()
 
@@ -266,6 +296,26 @@ button.primary {
     color: #0284c7 !important;
     border-bottom: 2px solid #0284c7 !important;
     font-weight: 700 !important;
+}
+.medix-hero-content {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+.medix-logo {
+    width: 140px;
+    height: auto;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 8px;
+    box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.3);
+    flex-shrink: 0;
+}
+@media (max-width: 768px) {
+    .medix-hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
 }
 """
 
@@ -815,17 +865,22 @@ with gr.Blocks(**_blocks_kwargs) as demo:
     gr.HTML(
         f"""
         <div class="medix-hero">
-            <h1>Medix: Physics-Guided Multi-Coil MRI Reconstruction Studio</h1>
-            <p>
-                Unrestricted benchmark workbench for Google Colab, Kaggle, and Local Docker.
-                Upload raw NYU fastMRI (<code>.h5</code>) or preprocessed (<code>.npz</code>) volumes of any size,
-                load directly from Disk / Google Drive via single-slice lazy reading, or test the built-in synthetic 12-coil phantom.
-            </p>
-            <div class="medix-badges">
-                <span class="medix-badge medix-badge-accent">Colab / Kaggle / Docker Edition</span>
-                <span class="medix-badge">No File Size Limit</span>
-                <span class="medix-badge">Weights: {MODEL_REPO}</span>
-                <span class="medix-badge">API &amp; Downloadable Results (.zip &amp; .csv)</span>
+            <div class="medix-hero-content">
+                {LOGO_HTML}
+                <div>
+                    <h1>Medix: Physics-Guided Multi-Coil MRI Reconstruction Studio</h1>
+                    <p>
+                        Unrestricted benchmark workbench for Google Colab, Kaggle, and Local Docker.
+                        Upload raw NYU fastMRI (<code>.h5</code>) or preprocessed (<code>.npz</code>) volumes of any size,
+                        load directly from Disk / Google Drive via single-slice lazy reading, or test the built-in synthetic 12-coil phantom.
+                    </p>
+                    <div class="medix-badges">
+                        <span class="medix-badge medix-badge-accent">Colab / Kaggle / Docker Edition</span>
+                        <span class="medix-badge">No File Size Limit</span>
+                        <span class="medix-badge">Weights: {MODEL_REPO}</span>
+                        <span class="medix-badge">API &amp; Downloadable Results (.zip &amp; .csv)</span>
+                    </div>
+                </div>
             </div>
         </div>
         """
