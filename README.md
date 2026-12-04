@@ -34,8 +34,8 @@ No installation is required. Open the hosted application directly in your browse
 **Cell 1 — Clone the repository and install dependencies:**
 
 ```python
-!git clone https://github.com/arrangement120-stack/Medix_MRI_Reaserch_Day.git
-%cd Medix_MRI_Reaserch_Day
+!git clone https://github.com/arrangement120-stack/Medix_MRI_Research_Day.git
+%cd Medix_MRI_Research_Day
 !pip install -q -r requirements.txt
 ```
 
@@ -73,8 +73,8 @@ drive.mount('/content/drive')
 **Cell 1 — Clone the repository and install dependencies:**
 
 ```python
-!git clone https://github.com/arrangement120-stack/Medix_MRI_Reaserch_Day.git
-%cd Medix_MRI_Reaserch_Day
+!git clone https://github.com/arrangement120-stack/Medix_MRI_Research_Day.git
+%cd Medix_MRI_Research_Day
 !pip install -q -r requirements.txt
 ```
 
@@ -109,8 +109,8 @@ docker --version
 ### Step 1 — Clone the Repository
 
 ```bash
-git clone https://github.com/arrangement120-stack/Medix_MRI_Reaserch_Day.git
-cd Medix_MRI_Reaserch_Day
+git clone https://github.com/arrangement120-stack/Medix_MRI_Research_Day.git
+cd Medix_MRI_Research_Day
 ```
 
 Confirm that `Dockerfile` (capital `D`), `.dockerignore`, `app.py`, `medix_engine.py`, `medix_terminal_cli.py`, and `requirements.txt` are present:
@@ -266,8 +266,8 @@ Run reconstructions directly from the command line without launching the Gradio 
 **Local Terminal / WSL Ubuntu:**
 
 ```bash
-git clone https://github.com/arrangement120-stack/Medix_MRI_Reaserch_Day.git
-cd Medix_MRI_Reaserch_Day
+git clone https://github.com/arrangement120-stack/Medix_MRI_Research_Day.git
+cd Medix_MRI_Research_Day
 pip install -q -r requirements.txt
 ```
 
@@ -275,13 +275,13 @@ pip install -q -r requirements.txt
 
 * If running inside a **notebook cell**, prefix shell commands with `!` and use `%cd`:
   ```python
-  !git clone https://github.com/arrangement120-stack/Medix_MRI_Reaserch_Day.git
-  %cd Medix_MRI_Reaserch_Day
+  !git clone https://github.com/arrangement120-stack/Medix_MRI_Research_Day.git
+  %cd Medix_MRI_Research_Day
   !pip install -q -r requirements.txt
   ```
 * If using the **Colab Terminal pane**, note that it opens in `/content` by default (separate from your notebook cells). Always navigate into the cloned repository first:
   ```bash
-  cd /content/Medix_MRI_Reaserch_Day
+  cd /content/Medix_MRI_Research_Day
   ```
 
 ### Step 2 *(Optional)* — Add Your Hugging Face API Token (`HF_TOKEN`)
@@ -437,7 +437,7 @@ with h5py.File(src_path, "r") as src, h5py.File(out_path, "w") as dst:
 * **Docker cannot find `Dockerfile`:** Verify the filename starts with a capital `D` (`Dockerfile`).
 * **Browser upload timeout on multi-GB files:** Use **Load Directly from Disk / Google Drive (Recommended for 1+ GB Volumes)** or `medix_terminal_cli.py` instead of uploading through the browser.
 * **Slow inference on Colab/Kaggle:** Confirm a T4 GPU accelerator is enabled in runtime settings before running `!python app.py` or `python medix_terminal_cli.py`.
-* **`No such file or directory` for `medix_terminal_cli.py` in Colab Terminal:** Run `cd /content/Medix_MRI_Reaserch_Day` first—the Colab Terminal opens in `/content` separately from notebook cells.
+* **`No such file or directory` for `medix_terminal_cli.py` in Colab Terminal:** Run `cd /content/Medix_MRI_Research_Day` first—the Colab Terminal opens in `/content` separately from notebook cells.
 * **`ValueError: Unknown method(s)` in CLI:** Method names are case-sensitive (for example, `CG-SENSE (ESPIRiT)` uses a lowercase `i`). Use `--methods core`, `classical`, or `all` as shortcuts.
 
 ---
