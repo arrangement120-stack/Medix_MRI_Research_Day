@@ -15,3 +15,6 @@ I extend my deepest gratitude to our instructor, **Dr. Samah El-Shafaay**, for h
 **Mahmoud Fathy**
 
 Team Leader, Team Medix
+
+The report, poster and presentation slides can be fined here:
+https://drive.google.com/drive/folders/19SutccQDf5xgxGbNC3KiG3l86j1Aa3wq
